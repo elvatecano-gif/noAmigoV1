@@ -48,3 +48,13 @@ SPRING_PROFILES_ACTIVE=prod JPA_DDL_AUTO=update mvn spring-boot:run
 - Copie `backend/.env.example` para configurar `JWT_SECRET`, `CORS_ORIGINS`, `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JPA_DDL_AUTO` e `UPLOAD_DIR`.
 - Copie `frontend/.env.example` para `frontend/.env.local` (ou configure no serviço de alojamento) com `NEXT_PUBLIC_API_URL` a apontar para o domínio da API.
 - Na primeira execução contra uma base de dados PostgreSQL vazia, defina `JPA_DDL_AUTO=update`; após a criação das tabelas, volte a usar `JPA_DDL_AUTO=validate`.
+
+### Deploy com Docker (Servidor / VPS)
+```bash
+DB_PASSWORD="password_forte" \
+JWT_SECRET="chave_secreta_aleatoria_com_32_ou_mais_caracteres" \
+CORS_ORIGINS="https://noamigo.co.mz" \
+NEXT_PUBLIC_API_URL="https://api.noamigo.co.mz" \
+NEXT_PUBLIC_WHATSAPP_NUMBER="258840000000" \
+docker compose -f docker-compose.prod.yml up -d --build
+```
