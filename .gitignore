@@ -1,0 +1,25 @@
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Backend (Maven / Java / Uploads)
+backend/target/
+backend/uploads/
+uploads/
+*.jar
+*.war
+*.log
+
+# Frontend (Node / Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+
+# Sistema e IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

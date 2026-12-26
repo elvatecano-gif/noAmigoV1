@@ -1,0 +1,15 @@
+package mz.co.noamigo.domain.enums;
+
+public enum OrderStatus {
+    PENDENTE,
+    AGUARDANDO_PAGAMENTO,
+    AGUARDANDO_CONFIRMACAO,
+    CONFIRMADA,
+    EM_PROCESSAMENTO,
+    AGUARDANDO_FORNECEDOR,
+    PREPARADA,
+    EM_TRANSITO,
+    ENTREGUE,
+    CANCELADA,
+    DEVOLVIDA
+}
