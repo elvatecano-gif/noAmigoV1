@@ -12,7 +12,8 @@ import {
   Truck,
 } from "lucide-react";
 import { TrackOrderResponse, trackOrder } from "@/lib/api";
-import { formatMzn, getPaymentInstructions } from "@/lib/format";
+import { buildWhatsAppOrderUrl, formatMzn } from "@/lib/format";
+import { PaymentInstructionsCard } from "@/components/PaymentInstructionsCard";
 import { OrderStatus } from "@/types/store";
 
 const TIMELINE_STEPS: { status: OrderStatus; label: string }[] = [
@@ -116,21 +117,14 @@ function TrackOrderContent() {
                 </div>
               </div>
 
-              {order.status === "AGUARDANDO_PAGAMENTO" && order.paymentMethod && (() => {
-                const instr = getPaymentInstructions(
-                  order.paymentMethod,
-                  order.orderNumber
-                );
-                return (
-                  <div className="rounded-2xl border border-brand-border bg-white p-4 text-xs space-y-1">
-                    <p className="font-bold text-ink">{instr.title}</p>
-                    {instr.account && (
-                      <p className="font-extrabold text-brand">{instr.account}</p>
-                    )}
-                    <p className="text-muted-foreground">{instr.details}</p>
-                  </div>
-                );
-              })()}
+              {(order.status === "AGUARDANDO_PAGAMENTO" ||
+                order.status === "AGUARDANDO_CONFIRMACAO") &&
+                order.paymentMethod && (
+                  <PaymentInstructionsCard
+                    method={order.paymentMethod}
+                    orderNumber={order.orderNumber}
+                  />
+                )}
 
               <div>
                 <h2 className="text-sm font-bold text-ink mb-4">
@@ -161,9 +155,13 @@ function TrackOrderContent() {
 
               <div className="flex flex-wrap gap-3 pt-2 border-t border-border">
                 <a
-                  href={`https://wa.me/258840000000?text=${encodeURIComponent(
-                    `Olá noAmigo! Gostaria de saber sobre a encomenda ${order.orderNumber}.`
-                  )}`}
+                  href={buildWhatsAppOrderUrl({
+                    orderNumber: order.orderNumber,
+                    totalMzn: order.totalMzn,
+                    paymentMethod: order.paymentMethod,
+                    status: order.status,
+                    city: order.deliveryCity,
+                  })}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-hover transition"

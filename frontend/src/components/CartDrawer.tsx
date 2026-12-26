@@ -9,7 +9,12 @@ import {
   OrderConfirmation,
   PaymentMethod,
 } from "@/types/store";
-import { calculateDeliveryFee, formatMzn, getPaymentInstructions } from "@/lib/format";
+import {
+  buildWhatsAppOrderUrl,
+  calculateDeliveryFee,
+  formatMzn,
+} from "@/lib/format";
+import { PaymentInstructionsCard } from "@/components/PaymentInstructionsCard";
 import { createOrder } from "@/lib/api";
 
 interface CartDrawerProps {
@@ -383,21 +388,11 @@ export function CartDrawer({
                 </div>
               </div>
 
-              {(() => {
-                const instr = getPaymentInstructions(
-                  confirmation.paymentMethod,
-                  confirmation.orderNumber
-                );
-                return (
-                  <div className="mt-3 w-full rounded-2xl border border-border bg-muted/30 p-4 text-left text-xs space-y-1">
-                    <p className="font-bold text-ink">{instr.title}</p>
-                    {instr.account && (
-                      <p className="font-extrabold text-brand">{instr.account}</p>
-                    )}
-                    <p className="text-muted-foreground">{instr.details}</p>
-                  </div>
-                );
-              })()}
+              <PaymentInstructionsCard
+                method={confirmation.paymentMethod}
+                orderNumber={confirmation.orderNumber}
+                className="mt-3 w-full"
+              />
 
               <Link
                 href={`/encomendas/${confirmation.orderNumber}`}
@@ -409,9 +404,14 @@ export function CartDrawer({
               </Link>
 
               <a
-                href={`https://wa.me/258840000000?text=${encodeURIComponent(
-                  `Olá noAmigo! Acabei de fazer a encomenda ${confirmation.orderNumber} (${formatMzn(confirmation.totalMzn)}, ${confirmation.paymentMethod}) para ${city}${neighborhood ? ` - ${neighborhood}` : ""}.`
-                )}`}
+                href={buildWhatsAppOrderUrl({
+                  orderNumber: confirmation.orderNumber,
+                  totalMzn: confirmation.totalMzn,
+                  paymentMethod: confirmation.paymentMethod,
+                  status: confirmation.status,
+                  city,
+                  neighborhood: neighborhood || undefined,
+                })}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-ink py-3 text-sm font-bold text-white hover:bg-brand transition"

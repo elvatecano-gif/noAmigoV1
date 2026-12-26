@@ -23,6 +23,7 @@ import {
   toggleFavorite,
 } from "@/lib/api";
 import { CartItem, Category, CategorySlug, Product } from "@/types/store";
+import { WHATSAPP_NUMBER } from "@/lib/format";
 import { Navbar } from "@/components/Navbar";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductModal } from "@/components/ProductModal";
@@ -506,7 +507,7 @@ export default function HomePage() {
               Maputo e Matola, Moçambique
             </p>
             <a
-              href="https://wa.me/258840000000"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noreferrer"
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-brand-hover transition"
