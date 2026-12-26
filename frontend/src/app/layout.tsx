@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   title: "noAmigo — Tudo o que procuras, num só lugar.",
   description:
     "Plataforma de comércio electrónico em Moçambique (Maputo e Matola). Tecnologia, moda, beleza, casa, escritório e desporto com entrega rápida e pagamento flexível.",
+  icons: {
+    icon: "/images/noamigo-logo.png",
+    apple: "/images/noamigo-logo.png",
+  },
 };
 
 export default function RootLayout({
